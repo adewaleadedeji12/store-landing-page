@@ -1,0 +1,359 @@
+
+
+:root {
+   
+    --orange-cta: #F4A549;
+    --magenta-neon: #8B275D;
+    --bronco-grey: #AD9D97;
+    --old-paper: #DFCBA6;
+    --turtle-green: #63A597;
+    --matterhorn-dark: #4C3E3E;
+    
+    /* Deep space backgrounds for the Synthwave environment */
+    --space-dark: #0b0c10;
+    --grid-neon: #ff1f71;
+    --cyan-accent: #2db2ff;
+    
+    /* Typographic Variables */
+    --font-heading: 'Righteous', cursive;
+    --font-body: 'DM Sans', sans-serif;
+    --font-lcd: 'Press Start 2P', monospace;
+}
+
+/* Base Reset & Optimization */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--space-dark);
+    color: #ffffff;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* 
+=============================================================================
+  HERO SECTION & SYNTHWAVE ENVIRONMENT
+=============================================================================
+*/
+.hero-section {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(11,12,16,1) 0%, rgba(139,39,93,0.4) 100%);
+}
+
+/* Generating the 1980s Cyber-Grid using CSS gradients and perspective */
+.synthwave-grid {
+    position: absolute;
+    bottom: -50%;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 31, 113, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 31, 113, 0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+    transform: perspective(500px) rotateX(60deg);
+    animation: grid-move 10s linear infinite;
+    z-index: 0;
+}
+
+@keyframes grid-move {
+    0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+    100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+}
+
+.glitch-title {
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    letter-spacing: 4px;
+    color: #ffffff;
+    text-shadow: 3px 3px 0px var(--cyan-accent), -3px -3px 0px var(--magenta-neon);
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-family: var(--font-lcd);
+    font-size: 1rem;
+    color: var(--orange-cta);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: var(--bronco-grey);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Primary Call to Action Button */
+.cta-primary {
+    background: transparent;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    padding: 1rem 2.5rem;
+    border: 2px solid var(--orange-cta);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(244, 165, 73, 0.2);
+    letter-spacing: 2px;
+}
+
+.cta-primary:hover {
+    background: var(--orange-cta);
+    color: var(--matterhorn-dark);
+    box-shadow: 0 0 20px rgba(244, 165, 73, 0.6), inset 0 0 10px rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+}
+
+/* 
+=============================================================================
+  E-COMMERCE PRODUCT GALLERY (CSS GRID)
+=============================================================================
+*/
+.product-gallery {
+    padding: 5rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: #ffffff;
+    letter-spacing: 3px;
+}
+
+.header-underline {
+    height: 4px;
+    width: 60px;
+    background: var(--cyan-accent);
+    margin: 1rem auto 0;
+    box-shadow: 0 0 10px var(--cyan-accent);
+}
+
+/* The fluid CSS Grid architecture using auto-fill and minmax */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 3rem;
+    justify-items: center;
+}
+
+/* 
+=============================================================================
+  GLASSMORPHISM RENDERING ENGINE
+=============================================================================
+*/
+.glass-card {
+    width: 100%;
+    max-width: 380px;
+    background: rgba(40, 44, 52, 0.4);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 45px 0 rgba(139, 39, 93, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* Image Container */
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.6));
+    transition: transform 0.5s ease;
+}
+
+.glass-card:hover.product-image {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* Thematic UI Badges */
+.badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-family: var(--font-lcd);
+    font-size: 0.65rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 30px;
+    letter-spacing: 1px;
+}
+
+.stock-badge {
+    background: rgba(99, 165, 151, 0.2);
+    color: var(--turtle-green);
+    border: 1px solid var(--turtle-green);
+}
+
+.heritage-badge {
+    background: rgba(139, 39, 93, 0.2);
+    color: #ff85c6;
+    border: 1px solid var(--magenta-neon);
+}
+
+/* Product Data Formatting */
+.card-data {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.product-specs {
+    font-size: 0.9rem;
+    color: var(--bronco-grey);
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+/* Purchasing Action Row */
+.purchase-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.product-price {
+    font-family: var(--font-lcd);
+    color: var(--cyan-accent);
+    font-size: 1.1rem;
+}
+
+/* Glassmorphic Add To Cart Button */
+.btn-buy {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-buy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.4s ease;
+}
+
+.btn-buy:hover {
+    background: rgba(45, 178, 255, 0.2);
+    border-color: var(--cyan-accent);
+    color: var(--cyan-accent);
+    box-shadow: 0 0 10px rgba(45, 178, 255, 0.4);
+}
+
+.btn-buy:hover::before {
+    left: 100%;
+}
+
+/* 
+=============================================================================
+  FOOTER ARCHITECTURE
+=============================================================================
+*/
+.site-footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.8rem;
+    color: var(--bronco-grey);
+}
+
+/* 
+=============================================================================
+  RESPONSIVE FLUIDITY MEDIA QUERIES
+=============================================================================
+*/
+@media (max-width: 768px) {
+   .glitch-title {
+        font-size: 3rem;
+    }
+    
+   .hero-subtitle {
+        font-size: 0.85rem;
+    }
+    
+   .card-container {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+    
+   .glass-card {
+        max-width: 100%;
+    }
+}
